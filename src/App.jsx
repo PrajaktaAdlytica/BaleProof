@@ -34,6 +34,8 @@ import {
   Packet,
   Pilot,
 } from "./demo";
+import { Team } from "./Team";
+
 export function App() {
   const location = useLocation(),
     root = useRef(null);
@@ -50,7 +52,11 @@ export function App() {
   useLayoutEffect(() => {
     document.body.className = home ? "theme-home" : "theme-archive";
     window.history.scrollRestoration = "manual";
-    scrollPageTo(0, true);
+    if (location.hash === "#team") {
+      document.getElementById("team")?.scrollIntoView();
+    } else {
+      scrollPageTo(0, true);
+    }
     const title =
       location.pathname === "/"
         ? "Every bale has a story. Show the source."
@@ -62,7 +68,7 @@ export function App() {
             .replace(/\b\w/g, (x) => x.toUpperCase());
     document.title = `BaleProof — ${title}`;
     document.getElementById("main")?.focus({ preventScroll: true });
-  }, [location.pathname, home]);
+  }, [location.pathname, location.hash, home]);
   useSiteMotion(root, location.pathname, motion);
   return (
     <DemoProvider>
@@ -90,6 +96,7 @@ export function App() {
             <Route path="/request-demo" element={<RequestForm key="demo" />} />
             <Route path="/contact" element={<RequestForm key="contact" />} />
             <Route path="/company" element={<Company />} />
+            <Route path="/team" element={<Team standalone />} />
             <Route path="/trust" element={<Trust />} />
             <Route path="/integrations" element={<Integrations />} />
             <Route path="/resources" element={<Resources />} />

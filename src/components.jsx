@@ -464,6 +464,7 @@ export function Footer({ motion, setMotion }) {
           <h4>Company</h4>
           {[
             ["About BaleProof", "/company"],
+            ["Team", "/team/"],
             ["Resources", "/resources"],
             ["Data requirements", "/integrations"],
             ["Trust & boundaries", "/trust"],

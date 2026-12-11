@@ -1,3 +1,4 @@
+import { Team } from "./Team";
 import React, { useState } from "react";
 import Intro from "./Intro";
 import {
@@ -44,9 +45,10 @@ import {
   LinkSimple,
 } from "./components";
 export function Home({ motion }) {
+  const { hash } = useLocation();
   return (
     <>
-      <Intro motion={motion} />
+      {hash !== "#team" && <Intro motion={motion} />}
       <section className="home-hero" id="home-story">
         <Image
           name="home-hero.webp"
@@ -414,6 +416,7 @@ export function Home({ motion }) {
         </div>
       </section>
       <Faq />
+      <Team />
       <FinalCTA />
     </>
   );
